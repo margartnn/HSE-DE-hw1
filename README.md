@@ -90,7 +90,8 @@ SETTINGS index_granularity = 8192;
 
 Схема: 
 
-```memraid
+
+```mermaid
 flowchart TD
     A["Open-Meteo REST API"] -->|JSON| B["Jupyter Notebook / Python"]
     B --> C["Extract"]
@@ -102,31 +103,53 @@ flowchart TD
 
 
 
+
 ## Как запустить 
 Предусловия: 
 - Docker
-- Python 3
+- Python 3.10
 
 Действия выполняются из папки hw-1. Создаем и активируем виртуальное окружение: 
-``` python3 -m venv .venv  ```
-``` source .venv/bin/activate ```
+``` bash
+python3 -m venv .venv  
+```
+``` bash
+source .venv/bin/activate 
+```
 
 1. Ставим библиотеки 
-``` pip install -r requirements.txt ```
+``` bash
+pip install -r requirements.txt 
+```
 
 2. Создаем .env от .env.example 
-``` cp .env.example .env ```
+``` bash
+cp .env.example .env 
+```
 
 3. Запускаем контейнер кликхауса: 
-``` docker compose up -d ```
+``` bash
+docker compose up -d
+ ```
 После запуска должна появиться база weather с таблицей weather_hourly 
 4. Переходим в Jupyter notebook 
-``` jupyter notebook ```
+``` bash
+jupyter notebook
+ ```
 5. Открывать в браузере notebooks/etl.ipynb и заппустить последовательно все ячейки. 
 После этого можно смотреть результат выгрузки в КХ: 
-``` SELECT COUNT(*) FROM weather.weather_hourly ```
+``` sql
+SELECT COUNT(*) FROM weather.weather_hourly
+ ```
 
 В итоге получили 168 строк с данными о погоде в Новосибирске с 1 по 7 января 2025 года (ежечасные) 
+
+## Результат 
+В результате выполнения ETL-пайплайна в таблицу `weather.weather_hourly` загрузили 168 строк наблюдений
+Результат также зафиксирован в виде скриншота по пути: 
+hw-1/images/etl-result.png
+
+![Результат выполнения ETL](images/etl-result.png)
 
 ## Что можно улучшить 
 Для непрерывного получения данных в большом объеме можно было бы подключить RabbitMq и выгружать данные пачками по очередям для распределения нагрузки 
