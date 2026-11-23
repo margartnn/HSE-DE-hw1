@@ -1,0 +1,5 @@
+pandas==2.3.3
+requests==2.34.2
+clickhouse-connect==1.13.0
+python-dotenv==1.2.4
+notebook==7.6.5

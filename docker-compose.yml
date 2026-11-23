@@ -1,0 +1,31 @@
+services:
+  clickhouse:
+    image: altinity/clickhouse-server:24.8.11.51285.altinitystable
+    container_name: ch
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8123:8123"
+      - "127.0.0.1:9000:9000"
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB}
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user ${CLICKHOUSE_USER} --password ${CLICKHOUSE_PASSWORD} --query='SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - de_network
+
+
+volumes:
+  clickhouse_data:
+  minio_data:
+
+networks:
+  de_network:
+    driver: bridge
