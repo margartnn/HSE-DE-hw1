@@ -6,3 +6,9 @@ __pycache__/
 data/
 .DS_Store
 
+
+# Локальные файлы и результаты запуска ДЗ-2
+/hw2/dbt/.user.yml
+/hw2/dbt/logs/
+/hw2/dbt/target/
+/hw2/raw/

@@ -21,10 +21,32 @@ services:
     networks:
       - de_network
 
+  airflow:
+    build: ./hw2
+    image: hw2-airflow
+    command: standalone
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/hw2/dags
+      PYTHONPATH: /opt/hw2
+    volumes:
+      - airflow_data:/opt/airflow
+      - ./hw2:/opt/hw2
+    networks:
+      - de_network
+
 
 volumes:
   clickhouse_data:
   minio_data:
+  airflow_data:
 
 networks:
   de_network:

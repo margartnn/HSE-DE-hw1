@@ -1,0 +1,20 @@
+Log message source details sources=["/opt/airflow/logs/dag_id=weather_daily/run_id=manual__2026-12-10T09:28:41+00:00/task_id=run_dbt/attempt=1.log"]
+[2026-12-10 16:28:52] INFO - DAG bundles loaded: dags-folder source=airflow.dag_processing.bundles.manager.DagBundlesManager loc=manager.py:179
+[2026-12-10 16:28:52] INFO - Filling up the DagBag from /opt/hw2/dags/weather_dag.py source=airflow.models.dagbag.DagBag loc=dagbag.py:593
+[2026-12-10 16:28:53] INFO - 09:28:53  Running with dbt=1.9.8 source=task.stdout
+[2026-12-10 16:28:53] INFO - 09:28:53  Registered adapter: clickhouse=1.9.4 source=task.stdout
+[2026-12-10 16:28:53] INFO - 09:28:53  Found 2 models, 1 source, 485 macros source=task.stdout
+[2026-12-10 16:28:53] INFO - 09:28:53 source=task.stdout
+[2026-12-10 16:28:53] INFO - 09:28:53  Concurrency: 1 threads (target='dev') source=task.stdout
+[2026-12-10 16:28:53] INFO - 09:28:53 source=task.stdout
+[2026-12-10 16:28:53] INFO - 09:28:53  1 of 2 START sql view model `ods`.`stg_weather_hourly` ......................... [RUN] source=task.stdout
+[2026-12-10 16:28:54] INFO - 09:28:54  1 of 2 OK created sql view model `ods`.`stg_weather_hourly` .................... [OK in 0.05s] source=task.stdout
+[2026-12-10 16:28:54] INFO - 09:28:54  2 of 2 START sql table model `ods`.`weather_temperature_history` ............... [RUN] source=task.stdout
+[2026-12-10 16:28:54] INFO - 09:28:54  2 of 2 OK created sql table model `ods`.`weather_temperature_history` .......... [OK in 0.07s] source=task.stdout
+[2026-12-10 16:28:54] INFO - 09:28:54 source=task.stdout
+[2026-12-10 16:28:54] INFO - 09:28:54  Finished running 1 table model, 1 view model in 0 hours 0 minutes and 0.22 seconds (0.22s). source=task.stdout
+[2026-12-10 16:28:54] INFO - 09:28:54 source=task.stdout
+[2026-12-10 16:28:54] INFO - 09:28:54  Completed successfully source=task.stdout
+[2026-12-10 16:28:54] INFO - 09:28:54 source=task.stdout
+[2026-12-10 16:28:54] INFO - 09:28:54  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2 source=task.stdout
+[2026-12-10 16:28:55] INFO - Done. Returned value was: None source=airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator loc=python.py:217

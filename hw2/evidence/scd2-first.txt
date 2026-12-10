@@ -1,0 +1,5 @@
+temperature_2m	valid_from	valid_to	is_current
+-14.1	2025-01-02 09:00:00	2025-01-02 10:00:00	0
+-13.6	2025-01-02 10:00:00	\N	1
+versions	observations	current_versions
+25	24	24
