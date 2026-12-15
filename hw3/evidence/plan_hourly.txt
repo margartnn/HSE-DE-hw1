@@ -1,0 +1,22 @@
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ods.weather_hourly)
+        Indexes:
+          MinMax
+            Keys: 
+              time
+            Condition: and((toDate(time, 'UTC') in (-Inf, 20090]), (toDate(time, 'UTC') in [20089, +Inf)))
+            Parts: 2/2
+            Granules: 2/2
+          Partition
+            Condition: true
+            Parts: 2/2
+            Granules: 2/2
+          PrimaryKey
+            Keys: 
+              time
+            Condition: and((toDate(time, 'UTC') in (-Inf, 20090]), (toDate(time, 'UTC') in [20089, +Inf)))
+            Parts: 2/2
+            Granules: 2/2

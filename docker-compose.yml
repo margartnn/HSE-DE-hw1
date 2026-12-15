@@ -42,11 +42,23 @@ services:
     networks:
       - de_network
 
+  grafana:
+    image: grafana/grafana:12.4.0
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_PLUGINS_PREINSTALL: grafana-clickhouse-datasource@4.25.0
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks:
+      - de_network
+
 
 volumes:
   clickhouse_data:
   minio_data:
   airflow_data:
+  grafana_data:
 
 networks:
   de_network:

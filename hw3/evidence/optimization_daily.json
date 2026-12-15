@@ -1,0 +1,25 @@
+{
+	"meta":
+	[
+		{
+			"name": "precipitation_mm",
+			"type": "Float64"
+		}
+	],
+
+	"data":
+	[
+		{
+			"precipitation_mm": 3.4
+		}
+	],
+
+	"rows": 1,
+
+	"statistics":
+	{
+		"elapsed": 0.02136175,
+		"rows_read": 2,
+		"bytes_read": 20
+	}
+}
